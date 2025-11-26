@@ -1,6 +1,6 @@
 package com.spring.interceptor.controllers;
 
-import com.spring.interceptor.models.AuthRole;
+import com.spring.interceptor.interceptors.Auditable;
 import com.spring.interceptor.models.User;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,10 +15,10 @@ public class UserController {
         return List.of(new User("1", "Alex"));
     }
 
-    @PostMapping
-    @AuthRole(roles = {"ROLE_ADMIN"}, description = "This API is used to create user")
-    public String createUser(@RequestBody User user) {
+    @PostMapping("/{id}")
+    @Auditable(event = "Create User Activity")
+    public String createUser(@PathVariable String id) {
         System.out.println("create user controller");
-        return "User Created Successfully : ".concat(user.getId());
+        return "User Created Successfully : ".concat(id);
     }
 }
